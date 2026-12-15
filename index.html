@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseBudget | Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <h1>PulseBudget</h1>
+      <p>Track your daily income and expenses effortlessly</p>
+    </header>
+
+    <section class="summary-grid">
+      <div class="card balance-card">
+        <span>Total Balance</span>
+        <h2 id="balance">₦0.00</h2>
+      </div>
+      <div class="card income-card">
+        <span>Total Income</span>
+        <h2 id="income">+₦0.00</h2>
+      </div>
+      <div class="card expense-card">
+        <span>Total Expenses</span>
+        <h2 id="expense">-₦0.00</h2>
+      </div>
+    </section>
+
+    <section class="card budget-box">
+      <div class="budget-header">
+        <span>Monthly Expense Ratio</span>
+        <span id="ratio-text">0% of income spent</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill"></div>
+      </div>
+    </section>
+
+    <div class="workspace">
+      <section class="card form-section">
+        <h3>New Transaction</h3>
+        <form id="transaction-form">
+          <div class="form-group">
+            <label for="title">Description</label>
+            <input type="text" id="title" placeholder="e.g., Client Payment, Lunch" required />
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="amount">Amount (₦)</label>
+              <input type="number" id="amount" placeholder="5000" min="1" step="any" required />
+            </div>
+
+            <div class="form-group">
+              <label for="type">Type</label>
+              <select id="type">
+                <option value="expense">Expense (-)</option>
+                <option value="income">Income (+)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="Food">Food & Dining</option>
+              <option value="Transport">Transport</option>
+              <option value="Bills">Bills & Utilities</option>
+              <option value="Salary">Salary / Freelance</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primary">Add Transaction</button>
+        </form>
+      </section>
+
+      <section class="card history-section">
+        <div class="history-header">
+          <h3>Recent History</h3>
+          <select id="filter-category">
+            <option value="All">All Categories</option>
+            <option value="Food">Food & Dining</option>
+            <option value="Transport">Transport</option>
+            <option value="Bills">Bills & Utilities</option>
+            <option value="Salary">Salary / Freelance</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+
+        <ul id="transaction-list" class="transaction-list"></ul>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
